@@ -10,7 +10,7 @@ built on the test-time adaptation method SPACE ([ethanxyluo/SPACE](https://githu
 
 Repository: <https://github.com/kh-woo/sop-cap>
 
-The per-sample logs and the SOP lookup tables are in two data archives on Zenodo (link: TODO):
+The per-sample logs and the SOP lookup tables are in two data archives on Zenodo (<https://doi.org/10.5281/zenodo.25449799>):
 `sopcap_logs_v1.tar.xz` (main study) and `sopcap_logs_earlier_v1.tar.xz` (earlier experiments and reused runs).
 
 ## Layout
@@ -58,7 +58,15 @@ All scripts find the repository root from their own location. Set `SOPCAP_ROOT` 
   mkdir -p SPACE/cifar10/bntt/modelsave
   cp /tmp/SPACE/cifar10/bntt/modelsave/cifar10vgg9_timestep25_lr0.3_epoch100_leak0.95_bestmodel.pth.tar SPACE/cifar10/bntt/modelsave/
   ```
-- **Logs and SOP lookup tables**: extract the two data archives at the repository root. `sopcap_logs_v1` adds
+- **Logs and SOP lookup tables**: download the two data archives from <https://doi.org/10.5281/zenodo.25449799> and extract them into the
+  repository root:
+
+  ```bash
+  tar -xJf sopcap_logs_v1.tar.xz --strip-components=1
+  tar -xJf sopcap_logs_earlier_v1.tar.xz --strip-components=1
+  ```
+
+  `sopcap_logs_v1` adds
   `journal_v5/runs/` and the lookup tables under `SPACE/cifar10/*/experiment_logs/`; the controller reads the per-image
   SOP from these tables. `sopcap_logs_earlier_v1` adds the logs of the earlier runs under `journal_salvage/` and
   `SPACE/cifar10/r11/experiment_logs/`.

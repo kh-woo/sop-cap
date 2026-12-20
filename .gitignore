@@ -10,3 +10,10 @@ paper/tables/*.tex
 paper/Figures/*
 !paper/Figures/.gitkeep
 .omc/
+/README.txt
+/MANIFEST.sha256
+journal_salvage/runs_v3/gate/
+journal_salvage/runs_v3/bntt/
+journal_salvage/runs_v3/s4_3090/
+journal_salvage/runs_m6_random/
+journal_salvage/runs_v4_heldout/
