@@ -1,0 +1,88 @@
+{
+ "missing_or_incomplete": [],
+ "timing_t_order_nonmonotone_in_M": [
+  "gaussian_noise",
+  "impulse_noise",
+  "defocus_blur",
+  "glass_blur",
+  "motion_blur",
+  "frost",
+  "brightness",
+  "contrast",
+  "elastic_transform"
+ ],
+ "energy_x_order_nonmonotone_in_M": [],
+ "proxyc_layer_sum_ne_total_rows": 0,
+ "logged_proxy_ne_table": [],
+ "fwd_cpu_fanout_matches_model": {
+  "lif11": true,
+  "lif21": true,
+  "lif2": true,
+  "lif31": true,
+  "lif3": true,
+  "lif41": true,
+  "lif4": true,
+  "lif51": true,
+  "lif5": true,
+  "lif6": true
+ },
+ "fwd_cpu_n_l_matches_model": true,
+ "s11_pre_r11_no_adapt": {
+  "nan_entropy_rows": 0,
+  "silent_rows": 1460,
+  "silent_entropy_min": 2.3025851249694824,
+  "silent_entropy_max": 2.3025851249694824
+ },
+ "s11_pre_r11_rank_ensemble_sop_cap_0p20": {
+  "nan_entropy_rows": 0,
+  "silent_rows": 1475,
+  "silent_entropy_min": 2.3025851249694824,
+  "silent_entropy_max": 2.3025851249694824
+ },
+ "s11_pre_r11_random_alloc": {
+  "nan_entropy_rows": 0,
+  "silent_rows": 1483,
+  "silent_entropy_min": 2.3025851249694824,
+  "silent_entropy_max": 2.3025851249694824
+ },
+ "s11_pre_bntt_no_adapt": {
+  "nan_entropy_rows": 0,
+  "silent_rows": 0,
+  "silent_entropy_min": null,
+  "silent_entropy_max": null
+ },
+ "s11_pre_bntt_sopcap_020": {
+  "nan_entropy_rows": 0,
+  "silent_rows": 0,
+  "silent_entropy_min": null,
+  "silent_entropy_max": null
+ },
+ "s11_pre_bntt_random_alloc": {
+  "nan_entropy_rows": 0,
+  "silent_rows": 0,
+  "silent_entropy_min": null,
+  "silent_entropy_max": null
+ },
+ "cells_checked": 1980,
+ "label_mismatch_vs_no_adapt": [],
+ "final_cost_ne_finalM_x_proxy": [],
+ "s4_sopcap_vs_v5_sopcap": [],
+ "timing_missing": [],
+ "spec_keys": 3221,
+ "computed_spec_keys": 3221,
+ "skipped_spec_keys": [],
+ "extra_keys": [
+  "silent_def.incl_timing.rows",
+  "silent_def.incl_timing.mismatch_margin",
+  "silent_def.incl_timing.mismatch_column",
+  "H1.rho6.gate_b.n_cells",
+  "H1.rho6.random_gate.n_cells",
+  "H1.rho8.gate_b.n_cells",
+  "H1.rho8.random_gate.n_cells",
+  "H1.rho12.gate_b.n_cells",
+  "H1.rho12.random_gate.n_cells",
+  "T2H.sopcap_minus_m6.i.se",
+  "T2H.sopcap_minus_m6.ii.se"
+ ],
+ "runtime_sec": 44.093114137649536
+}

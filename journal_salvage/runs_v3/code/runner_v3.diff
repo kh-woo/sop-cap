@@ -1,0 +1,95 @@
+--- SPACE/cifar10/r11/run_online_q50_refinement_repo_style_debug.py	2026-10-02 05:23:00.683744508 +0000
++++ run_online_q50_refinement_v3.py	2026-11-17 03:49:36.713237948 +0000
+@@ -12,6 +12,13 @@
+ from pathlib import Path
+ from typing import Any
+ 
++import sys
++
++# journal_salvage v3 copy: import the unchanged r11 modules from their original directory.
++R11_DIR = "SPACE/cifar10/r11"
++if R11_DIR not in sys.path:
++    sys.path.insert(0, R11_DIR)
++
+ import numpy as np
+ import torch
+ from PIL import Image
+@@ -61,6 +68,14 @@
+ STANDARD_TIERS = (0, 8, 16, 32)
+ # Budget sweep below 8. M=1 is excluded: the SPACE loss divides by M*(M-1), so a single view gives inf.
+ SMALL_FIXED_BUDGETS = {"fixed_m2": 2, "fixed_m4": 4, "fixed_m6": 6}
++# journal_salvage v3: EATA-style binary gate baselines. Adapt with a fixed M or skip (M=0), decided only by the
++# online entropy rank (same rank ensemble over 128/256/cumulative buffers as SOP-Cap; cumulative rank while the
++# buffers hold fewer than warmup_min_samples values; rank 0.5 for the very first sample). No SOP cap.
++# (mode, M, q): "low" adapts iff rank <= q (EATA: low-entropy samples), "high" adapts iff rank > 1 - q.
++GATE_METHODS = {
++    "gate_low_entropy_m8": ("low", 8, 0.7917),
++    "gate_high_entropy_m8": ("high", 8, 0.8172),
++}
+ 
+ SUPPORTED_METHODS = [
+     ONLINE_Q50_BUFFER128,
+@@ -78,6 +93,7 @@
+     FIXED_M12,
+     *TIER_LEVEL_METHODS,
+     *SMALL_FIXED_BUDGETS,
++    *GATE_METHODS,
+ ]
+ 
+ 
+@@ -197,6 +213,14 @@
+             "budget_policy": "fixed",
+             "fixed_M": SMALL_FIXED_BUDGETS[method_name],
+         }
++    if method_name in GATE_METHODS:
++        return {
++            "online_mode": "aggregation",
++            "online_buffer_size": None,
++            "adaptive_buffer_mode": "none",
++            "aggregation_mode": "rank_ensemble",
++            "gate": GATE_METHODS[method_name],
++        }
+     if method_name in TIER_LEVEL_METHODS:
+         return {
+             "online_mode": "aggregation",
+@@ -947,7 +971,8 @@
+     budget_policy = defaults.get("budget_policy")
+     tier_levels = defaults.get("tier_levels")
+     tier_map = dict(zip(STANDARD_TIERS, tier_levels)) if tier_levels else None
+-    if (budget_policy or tier_map) and not sop_lookup:
++    gate = defaults.get("gate")
++    if (budget_policy or tier_map or gate) and not sop_lookup:
+         raise ValueError(f"{args.method_name} requires --sop-log-csv for NormSOP accounting")
+     if sop_cap_enabled and not sop_lookup:
+         raise ValueError(f"{args.method_name} requires --sop-log-csv with compatible Phase 8 SOP proxy rows")
+@@ -1040,6 +1065,13 @@
+             decision["tier_M"] = tier_m
+             decision["final_M"] = tier_map[tier_m]
+             decision["base_M"] = tier_map[tier_m]
++        if gate is not None:
++            gate_mode, gate_m, gate_q = gate
++            gate_rank = decision["entropy_rank_estimate"]
++            gate_rank = 0.5 if gate_rank is None else float(gate_rank)
++            gate_adapt = gate_rank <= gate_q if gate_mode == "low" else gate_rank > 1.0 - gate_q
++            decision["final_M"] = int(gate_m) if gate_adapt else 0
++            decision["base_M"] = decision["final_M"]
+         gate_time_sec = time.perf_counter() - gate_start
+ 
+         pred_before = int(before_stats["pred"])
+@@ -1084,7 +1116,7 @@
+             was_capped = bool(sop_cap["was_capped"])
+             cap_steps = int(sop_cap["cap_steps"])
+             cumulative_spent_sop = cumulative_spent_sop_after
+-        elif budget_policy or tier_map is not None:
++        elif budget_policy or tier_map is not None or gate is not None:
+             sop_key = (args.corruption, int(args.severity), int(args.seed), int(original_sample_index))
+             if sop_key not in sop_lookup:
+                 sop_key = (args.corruption, int(args.severity), 0, int(original_sample_index))
+@@ -1328,6 +1360,7 @@
+         "random_budget_source_log": str(Path(args.random_budget_source_log).resolve()) if budget_policy == "random_permutation" else None,
+         "budget_assignment_seed": int(args.budget_assignment_seed) if budget_policy == "random_permutation" else None,
+         "tier_levels": list(tier_levels) if tier_levels else None,
++        "gate": list(gate) if gate else None,
+     }
+     summary = compute_summary(records, method_info)
+     payload = {

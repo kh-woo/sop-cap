@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pth.tar
+data/CIFAR-10-C/
+data/cifar10/
+journal_v5/runs/
+SPACE/cifar10/*/experiment_logs/
+out/
+paper/tables/*.tex
+paper/Figures/*
+!paper/Figures/.gitkeep
+.omc/

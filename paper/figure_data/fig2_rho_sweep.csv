@@ -1,0 +1,25 @@
+group,method,rho,normsop,acc_rule_i,acc_rule_ii,source
+uniform,No Adapt,,0.0000,66.04,66.24,FR 1 'No Adapt'
+uniform,Fixed M=2,,0.0625,65.90,65.93,FR 1 'Fixed M=2'
+uniform,Fixed M=4,,0.1250,67.62,67.74,FR 1 'Fixed M=4'
+uniform,Fixed M=6,,0.1875,67.91,68.04,FR 1 'Fixed M=6'
+uniform,Fixed M=8,,0.2500,68.16,68.30,FR 1 'Fixed M=8'
+uniform,Fixed M=12,,0.3750,68.07,68.22,FR H1-2 rho=12/32; NormSOP = 12/32 = 0.375 by definition
+reference,SPACE (Fixed M=32),,1.0000,68.17,68.33,FR 1 'SPACE (Fixed M=32)'
+SOP-Cap g (rho=0.20),SOP-Cap 0.20,0.20,0.1980,67.99,68.14,FR 1 'SOP-Cap 0.20'
+random allocation (rho=0.20),Random allocation,0.20,0.2143,66.92,67.10,FR 1 'Random allocation'
+SOP-Cap g_rho,SOP-Cap g_rho 0.0625,0.0625,0.0579,67.02,67.20,FR H1-2/H1-3 rho=2/32
+SOP-Cap g_rho,SOP-Cap g_rho 0.125,0.125,0.1164,67.71,67.87,FR H1-2/H1-3 rho=4/32
+SOP-Cap g_rho,SOP-Cap g_rho 0.1875,0.1875,0.1749,68.03,68.20,FR H1-2/H1-3 rho=6/32
+SOP-Cap g_rho,SOP-Cap g_rho 0.25,0.25,0.2342,68.17,68.33,FR H1-2/H1-3 rho=8/32
+SOP-Cap g_rho,SOP-Cap g_rho 0.375,0.375,0.3563,68.03,68.19,FR H1-2/H1-3 rho=12/32
+high-entropy gate,high-entropy gate 0.0625,0.0625,0.0612,67.67,67.81,derived: FR H1-2 SOP-Cap acc (i) - FR H1-4 mean (SOP-Cap - high-entropy gate); +-0.01 from rounding
+random gate,random gate 0.0625,0.0625,0.0625,66.41,66.59,derived: FR H1-2 SOP-Cap acc (i) - FR H1-4 mean (SOP-Cap - random gate); +-0.01 from rounding
+high-entropy gate,high-entropy gate 0.125,0.125,0.1172,68.03,68.18,derived: FR H1-2 SOP-Cap acc (i) - FR H1-4 mean (SOP-Cap - high-entropy gate); +-0.01 from rounding
+random gate,random gate 0.125,0.125,0.1250,67.13,67.28,derived: FR H1-2 SOP-Cap acc (i) - FR H1-4 mean (SOP-Cap - random gate); +-0.01 from rounding
+high-entropy gate,high-entropy gate 0.1875,0.1875,0.1805,68.09,,derived: FR H1-2 SOP-Cap acc (i) - FR T2-e mean (SOP-Cap - high-entropy gate); +-0.01 from rounding
+random gate,random gate 0.1875,0.1875,0.1874,67.42,,derived: FR H1-2 SOP-Cap acc (i) - FR T2-e mean (SOP-Cap - random gate); +-0.01 from rounding
+high-entropy gate,high-entropy gate 0.25,0.25,0.2344,68.09,,derived: FR H1-2 SOP-Cap acc (i) - FR T2-e mean (SOP-Cap - high-entropy gate); +-0.01 from rounding
+random gate,random gate 0.25,0.25,0.2501,67.16,,derived: FR H1-2 SOP-Cap acc (i) - FR T2-e mean (SOP-Cap - random gate); +-0.01 from rounding
+high-entropy gate,high-entropy gate 0.375,0.375,0.3610,68.23,,derived: FR H1-2 SOP-Cap acc (i) - FR T2-e mean (SOP-Cap - high-entropy gate); +-0.01 from rounding
+random gate,random gate 0.375,0.375,0.3749,67.49,,derived: FR H1-2 SOP-Cap acc (i) - FR T2-e mean (SOP-Cap - random gate); +-0.01 from rounding

@@ -1,0 +1,165 @@
+{
+ "bntt.m2_minus_noadapt.i": {
+  "mean": -11.622222222222224,
+  "se": 2.0558901486584746,
+  "lo": -16.031668044884473,
+  "hi": -7.212776399559974,
+  "wlt": [
+   2,
+   13,
+   0
+  ]
+ },
+ "bntt.m2_minus_noadapt.i.per_corruption": {
+  "gaussian_noise": {
+   "diff": -11.600000000000001,
+   "no_adapt_acc_i": 73.5,
+   "fixed_m2_acc_i": 61.9
+  },
+  "shot_noise": {
+   "diff": -12.899999999999991,
+   "no_adapt_acc_i": 76.3,
+   "fixed_m2_acc_i": 63.400000000000006
+  },
+  "impulse_noise": {
+   "diff": -2.500000000000014,
+   "no_adapt_acc_i": 60.76666666666667,
+   "fixed_m2_acc_i": 58.26666666666666
+  },
+  "defocus_blur": {
+   "diff": -7.699999999999996,
+   "no_adapt_acc_i": 61.666666666666664,
+   "fixed_m2_acc_i": 53.96666666666667
+  },
+  "glass_blur": {
+   "diff": -15.33333333333335,
+   "no_adapt_acc_i": 65.53333333333335,
+   "fixed_m2_acc_i": 50.199999999999996
+  },
+  "motion_blur": {
+   "diff": -9.66666666666665,
+   "no_adapt_acc_i": 64.36666666666666,
+   "fixed_m2_acc_i": 54.70000000000001
+  },
+  "zoom_blur": {
+   "diff": -17.46666666666666,
+   "no_adapt_acc_i": 72.06666666666666,
+   "fixed_m2_acc_i": 54.6
+  },
+  "snow": {
+   "diff": -17.73333333333334,
+   "no_adapt_acc_i": 77.5,
+   "fixed_m2_acc_i": 59.76666666666666
+  },
+  "frost": {
+   "diff": -13.233333333333327,
+   "no_adapt_acc_i": 76.33333333333333,
+   "fixed_m2_acc_i": 63.1
+  },
+  "fog": {
+   "diff": 0.2666666666666586,
+   "no_adapt_acc_i": 42.333333333333336,
+   "fixed_m2_acc_i": 42.599999999999994
+  },
+  "brightness": {
+   "diff": -18.133333333333326,
+   "no_adapt_acc_i": 82.86666666666666,
+   "fixed_m2_acc_i": 64.73333333333333
+  },
+  "contrast": {
+   "diff": 5.033333333333335,
+   "no_adapt_acc_i": 21.5,
+   "fixed_m2_acc_i": 26.533333333333335
+  },
+  "elastic_transform": {
+   "diff": -22.533333333333324,
+   "no_adapt_acc_i": 76.83333333333333,
+   "fixed_m2_acc_i": 54.300000000000004
+  },
+  "pixelate": {
+   "diff": -8.833333333333343,
+   "no_adapt_acc_i": 70.86666666666667,
+   "fixed_m2_acc_i": 62.03333333333333
+  },
+  "jpeg_compression": {
+   "diff": -21.999999999999993,
+   "no_adapt_acc_i": 84.36666666666666,
+   "fixed_m2_acc_i": 62.36666666666667
+  }
+ },
+ "bntt.m2_minus_noadapt.ii": {
+  "mean": -11.622222222222224,
+  "se": 2.0558901486584746,
+  "lo": -16.031668044884473,
+  "hi": -7.212776399559974,
+  "wlt": [
+   2,
+   13,
+   0
+  ]
+ },
+ "r11_seed0.sopcap_minus_space_orig.ii": {
+  "mean": -0.36666666666666664,
+  "se": 0.1809147830614141,
+  "lo": -0.7546902850241664,
+  "hi": 0.021356951690833126,
+  "wlt": [
+   3,
+   11,
+   1
+  ],
+  "per_corruption": {
+   "gaussian_noise": -1.2000000000000028,
+   "shot_noise": 0.7999999999999972,
+   "impulse_noise": -1.9999999999999858,
+   "defocus_blur": -0.8000000000000114,
+   "glass_blur": -0.09999999999999432,
+   "motion_blur": -0.5,
+   "zoom_blur": -0.5,
+   "snow": -0.3999999999999915,
+   "frost": -0.6000000000000085,
+   "fog": 0.4000000000000057,
+   "brightness": -0.5999999999999943,
+   "contrast": -0.5,
+   "elastic_transform": 0.0,
+   "pixelate": 0.5999999999999943,
+   "jpeg_compression": -0.10000000000000853
+  }
+ },
+ "r11_seed0.sopcap_minus_runner_space.ii": {
+  "mean": -0.16000000000000097,
+  "se": 0.18252201432782236,
+  "lo": -0.551470786582097,
+  "hi": 0.23147078658209508,
+  "wlt": [
+   7,
+   7,
+   1
+  ],
+  "per_corruption": {
+   "gaussian_noise": -0.7000000000000028,
+   "shot_noise": 0.6000000000000085,
+   "impulse_noise": -1.3999999999999915,
+   "defocus_blur": -0.6000000000000085,
+   "glass_blur": 0.30000000000001137,
+   "motion_blur": -0.30000000000001137,
+   "zoom_blur": 0.29999999999999716,
+   "snow": 0.4000000000000057,
+   "frost": -0.7000000000000028,
+   "fog": 1.0,
+   "brightness": -0.4000000000000057,
+   "contrast": -1.4000000000000004,
+   "elastic_transform": 0.0,
+   "pixelate": 0.09999999999999432,
+   "jpeg_compression": 0.3999999999999915
+  }
+ },
+ "r11_seed0.mean_acc_ii": {
+  "sopcap_020": 68.12666666666667,
+  "runner_space_fixed_m32": 68.28666666666668,
+  "original_space": 68.49333333333333
+ },
+ "weighted_firing_rate.rank_ensemble_sop_cap_0p20": 0.017518180927144373,
+ "weighted_firing_rate.fixed_m8": 0.018384040800997033,
+ "weighted_firing_rate.fixed_m32": 0.018392395824198028
+}

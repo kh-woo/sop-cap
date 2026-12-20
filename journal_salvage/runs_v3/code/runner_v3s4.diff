@@ -1,0 +1,40 @@
+79a80,84
+> # journal_salvage v3 server4 (D-3): same controller as SOP-Cap 0.20, but the cap counts views (C_t = M_t) instead of
+> # SOP (C_t = M_t * proxy_t); budget = 0.20 * 32 views per sample, cumulative. final_cost is still logged in SOP units
+> # (final_M * proxy) for NormSOP; the cumulative_* columns of this method are in view units.
+> RANK_ENSEMBLE_VIEW_CAP_0P20 = "rank_ensemble_view_cap_0p20"
+> 
+80a86
+>     RANK_ENSEMBLE_VIEW_CAP_0P20,
+184a191,200
+>     if method_name == RANK_ENSEMBLE_VIEW_CAP_0P20:
+>         return {
+>             "online_mode": "aggregation",
+>             "online_buffer_size": None,
+>             "adaptive_buffer_mode": "none",
+>             "aggregation_mode": "rank_ensemble",
+>             "sop_cap_enabled": True,
+>             "target_sop_ratio": 0.20,
+>             "cap_unit": "view",
+>         }
+967a984
+>     cap_unit_view = defaults.get("cap_unit") == "view"
+1101c1118,1119
+<             cumulative_full_space_sop += 32.0 * sop_proxy_total
+---
+>             cap_unit_cost = 1.0 if cap_unit_view else sop_proxy_total
+>             cumulative_full_space_sop += 32.0 * cap_unit_cost
+1104c1122
+<                 sop_proxy_total=sop_proxy_total,
+---
+>                 sop_proxy_total=cap_unit_cost,
+1110,1111c1128,1129
+<             projected_base_cost = float(sop_cap["projected_base_cost"])
+<             final_cost = float(sop_cap["final_cost"])
+---
+>             projected_base_cost = float(base_m) * sop_proxy_total
+>             final_cost = float(final_m) * sop_proxy_total
+1119c1137
+<         elif budget_policy or tier_map is not None or gate is not None:
+---
+>         elif budget_policy or tier_map is not None or gate is not None or sop_lookup:

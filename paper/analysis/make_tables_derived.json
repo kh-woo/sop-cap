@@ -1,0 +1,12 @@
+{
+ "severity_avg_ii": {
+  "repo_style_no_adapt": 77.13199999999999,
+  "repo_style_space": 79.17466666666667,
+  "rank_ensemble_sop_cap_0p20": 79.24400000000001,
+  "rank_ensemble_sop_cap_0p30": 79.20666666666668
+ },
+ "severity_avg_normsop": {
+  "rank_ensemble_sop_cap_0p20": 0.19809356883813273,
+  "rank_ensemble_sop_cap_0p30": 0.20999625396037352
+ }
+}

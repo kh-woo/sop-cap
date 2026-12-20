@@ -1,0 +1,55 @@
+SOP-Cap
+Copyright (c) 2026 Hyeonwoo Kim and Cheolsoo Park. Licensed under the MIT License (see LICENSE).
+Paper: "Entropy-Ranked Selective Test-Time Adaptation for Spiking Neural Networks under a Cumulative Synaptic
+Operation Budget".
+
+This repository contains and builds on code from SPACE:
+
+  SPACE: SPike-Aware Consistency Enhancement for Test-Time Adaptation in Spiking Neural Networks (NeurIPS 2025)
+  https://github.com/ethanxyluo/SPACE, commit 950359e606ff91d64cd2741b14abb17b5c1f3723
+  Copyright (c) 2025 Ethan Xinyu LUO, MIT License. The licence text is in SPACE/LICENSE.
+
+1. Files copied from SPACE. They are unchanged except for a header comment that names the source
+   (SPACE/LICENSE and SPACE/README.md are byte-identical copies):
+
+   SPACE/LICENSE
+   SPACE/README.md
+   SPACE/cifar10/bntt/adaptation/__init__.py
+   SPACE/cifar10/bntt/adaptation/aug_mix32.py
+   SPACE/cifar10/bntt/adaptation/test_adaptation.py
+   SPACE/cifar10/bntt/dataprocess.py
+   SPACE/cifar10/bntt/main.py
+   SPACE/cifar10/bntt/model.py
+   SPACE/cifar10/bntt/utills.py
+   SPACE/cifar10/r11/dataprocess.py
+   SPACE/cifar10/r11/main.py
+   SPACE/cifar10/r11/model.py
+   SPACE/cifar10/r11/tta_utils.py
+
+2. Files written for SOP-Cap that import the SPACE modules above (model, data processing, augmentation) and
+   follow the test-time adaptation loop of SPACE. They carry a header comment that says so:
+
+   SPACE/cifar10/bntt/run_phase11a_secondarch_sopcap.py
+   SPACE/cifar10/bntt/run_phase11b_bntt_15corruption_trainmode.py
+   SPACE/cifar10/r11/run_adaptive_budget_repo_style_debug.py
+   SPACE/cifar10/r11/run_online_q50_refinement_repo_style_debug.py
+   SPACE/cifar10/r11/run_phase10a_15corruption_sopcap_1k.py
+   SPACE/cifar10/r11/run_phase10b_15corruption_10k_sopcap.py
+   SPACE/cifar10/r11/run_phase2_entropy_quantile_adaptive_budget_1k.py
+   SPACE/cifar10/r11/run_phase8_sop_variance_audit_1k.py
+   SPACE/cifar10/r11/run_space_repo_style_debug.py
+   SPACE/cifar10/r11/run_temporal_adaptive_budget_repo_style_debug.py
+   journal_salvage/runs_v3/code/derive_d1_thresholds.py
+   journal_salvage/runs_v3/code/measure_view_sop.py
+   journal_salvage/runs_v3/code/run_bntt_v3.py
+   journal_salvage/runs_v3/code/run_online_q50_refinement_v3.py
+   journal_salvage/runs_v3/code/run_online_q50_refinement_v3s4.py
+   journal_v5/analysis/fwd_decomp_cpu.py
+   journal_v5/code/analytic_cost.py
+   journal_v5/code/proxy_corrected_v5.py
+   journal_v5/code/run_v5_bntt.py
+   journal_v5/code/run_v5_r11.py
+   journal_v5/code/run_v5_r11_stream.py
+
+The pretrained checkpoints of SPACE are not redistributed here; README.md explains how to obtain them from
+the SPACE repository.

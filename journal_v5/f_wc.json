@@ -1,0 +1,79 @@
+{
+ "f_wc": 0.507,
+ "E_sopcap_ms": 126.73870034867151,
+ "skip_ms": 0.10289492247914266,
+ "line_a": 231.12452192752193,
+ "line_b": 2.342078359492752,
+ "line_c8": 249.86114880346395,
+ "line_c16": 268.59777567940597,
+ "line_c32": 306.07102943128996,
+ "measured_per_M": {
+  "0": {
+   "n": 240,
+   "mean": 0.10289492247914266,
+   "median": 0.01984745088518025
+  },
+  "2": {
+   "n": 130,
+   "mean": 241.09919275746202,
+   "median": 231.23073391447662
+  },
+  "4": {
+   "n": 55,
+   "mean": 234.42636639328202,
+   "median": 224.33374404653313
+  },
+  "6": {
+   "n": 55,
+   "mean": 245.17830459183574,
+   "median": 231.61075393992067
+  },
+  "8": {
+   "n": 68,
+   "mean": 242.43488516978798,
+   "median": 224.02256496055276
+  },
+  "16": {
+   "n": 4,
+   "mean": 281.52187800941095,
+   "median": 280.6215229328468
+  },
+  "32": {
+   "n": 3,
+   "mean": 339.1064590688914,
+   "median": 332.43255815753344
+  }
+ },
+ "P_M_test_streams": {
+  "0": 0.5265,
+  "8": 0.22449999999999998,
+  "16": 0.15000000000000002,
+  "32": 0.099
+ },
+ "P_M_per_stream": [
+  {
+   "0": 0.542,
+   "8": 0.245,
+   "16": 0.134,
+   "32": 0.079
+  },
+  {
+   "0": 0.511,
+   "8": 0.204,
+   "16": 0.166,
+   "32": 0.119
+  }
+ ],
+ "timing_files": [
+  "journal_v5/phase1/smoke/gaussian_noise_fixed_m2@timing.csv",
+  "journal_v5/phase1/smoke/gaussian_noise_no_adapt@timing.csv",
+  "journal_v5/phase1/smoke/gaussian_noise_rank_ensemble_sop_cap_0p20@timing.csv",
+  "journal_v5/phase1/timing/gaussian_noise_fixed_m2.csv",
+  "journal_v5/phase1/timing/gaussian_noise_fixed_m4.csv",
+  "journal_v5/phase1/timing/gaussian_noise_fixed_m6.csv",
+  "journal_v5/phase1/timing/gaussian_noise_fixed_m8.csv",
+  "journal_v5/phase1/timing/gaussian_noise_no_adapt.csv",
+  "journal_v5/phase1/timing/gaussian_noise_rank_ensemble_sop_cap_0p20.csv"
+ ],
+ "rule": "f_wc=(E-c0)/(c(8)-c0); c(M)=a+bM fitted on adapted rows of all timing tests, first 5 samples dropped; P_M = equal mean of two 1000-sample test streams"
+}

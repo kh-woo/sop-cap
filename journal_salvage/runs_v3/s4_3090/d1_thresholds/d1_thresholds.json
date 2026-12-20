@@ -1,0 +1,113 @@
+{
+ "per_source": {
+  "shot_noise": {
+   "q50_tau0": 3.367488534422591e-05,
+   "q50_tau1": 0.006978086661547422,
+   "q50_tau2": 0.3601645231246948,
+   "acc_no_adapt": 0.745,
+   "boundary_ties": []
+  },
+  "motion_blur": {
+   "q50_tau0": 0.003247469197958708,
+   "q50_tau1": 0.27162596583366394,
+   "q50_tau2": 1.4347617626190186,
+   "acc_no_adapt": 0.642,
+   "boundary_ties": []
+  },
+  "fog": {
+   "q50_tau0": 1.169400930404663,
+   "q50_tau1": 2.163173198699951,
+   "q50_tau2": 2.264547109603882,
+   "acc_no_adapt": 0.412,
+   "boundary_ties": []
+  },
+  "gaussian_blur": {
+   "q50_tau0": 0.0065730856731534,
+   "q50_tau1": 0.30039075016975403,
+   "q50_tau2": 1.5857877731323242,
+   "acc_no_adapt": 0.622,
+   "boundary_ties": []
+  },
+  "saturate": {
+   "q50_tau0": 3.592448820199934e-06,
+   "q50_tau1": 0.0018142261542379856,
+   "q50_tau2": 0.17623671889305115,
+   "acc_no_adapt": 0.789,
+   "boundary_ties": []
+  },
+  "spatter": {
+   "q50_tau0": 6.381119601428509e-05,
+   "q50_tau1": 0.010062135756015778,
+   "q50_tau2": 0.40320834517478943,
+   "acc_no_adapt": 0.782,
+   "boundary_ties": []
+  },
+  "speckle_noise": {
+   "q50_tau0": 4.919239290757105e-05,
+   "q50_tau1": 0.007973071187734604,
+   "q50_tau2": 0.42680472135543823,
+   "acc_no_adapt": 0.713,
+   "boundary_ties": []
+  },
+  "clean": {
+   "q50_tau0": 4.539224846666912e-06,
+   "q50_tau1": 0.0007859696634113789,
+   "q50_tau2": 0.08077007532119751,
+   "acc_no_adapt": 0.897,
+   "boundary_ties": []
+  }
+ },
+ "sets": {
+  "orig": {
+   "sources": [
+    "shot_noise",
+    "motion_blur",
+    "fog"
+   ],
+   "tau": [
+    0.5863241998013109,
+    1.2173995822668076,
+    1.8496544361114502
+   ],
+   "q75_monotonic": true,
+   "derivation": "75th percentile",
+   "arg": "0.5863241998,1.2173995823,1.8496544361"
+  },
+  "a": {
+   "sources": [
+    "gaussian_blur",
+    "saturate",
+    "spatter",
+    "speckle_noise"
+   ],
+   "tau": [
+    0.001691129815299064,
+    0.08264428935945034,
+    0.7165504842996597
+   ],
+   "q75_monotonic": true,
+   "derivation": "75th percentile",
+   "arg": "0.0016911298,0.0826442894,0.7165504843"
+  },
+  "b": {
+   "sources": [
+    "clean"
+   ],
+   "tau": [
+    4.539224846666912e-06,
+    0.0007859696634113789,
+    0.08077007532119751
+   ],
+   "q75_monotonic": true,
+   "derivation": "75th percentile",
+   "arg": "0.0000045392,0.0007859697,0.0807700753"
+  }
+ },
+ "device": {
+  "name": "NVIDIA GeForce RTX 3090",
+  "uuid": "a931ccec-29a5-df86-d52b-1a8725a069d5",
+  "pci_bus_id": 7,
+  "CUDA_VISIBLE_DEVICES": "GPU-a931ccec-29a5-df86-d52b-1a8725a069d5",
+  "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+ }
+}
