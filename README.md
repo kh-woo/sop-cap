@@ -25,7 +25,8 @@ The per-sample logs and the SOP lookup tables are in two data archives on Zenodo
 | `journal_salvage/runs_v3/code/` | The earlier runner whose decision functions `run_v5_r11.py` imports unchanged |
 | `journal_salvage/*.json`, `journal_salvage/runs_v4_heldout/` | Summaries of the earlier experiments used by four appendix tables; `policy_v4.py` of the saturation extension |
 | `SPACE/` | The SPACE files that the runners import (unchanged) and our scripts that live next to them |
-| `paper/` | Generators of the tables (`make_tables_v4.py`, `make_tables.py`) and of Figures 2 and 3 |
+| `paper/` | Generators of the tables (`make_tables_v4.py`, `make_tables.py`) and of Figures 2 and 3; `extended_results.pdf` |
+| `paper/extended_results.pdf` | The extended results that the paper refers to: the tables and analyses that are not printed in the paper. Its sections and tables are numbered separately from the paper (Section S1–S9, Table S1–S28). |
 | `data/` | Place for CIFAR-10-C (not included) |
 
 The rule documents, the report and several comments are written in Korean. The folder names follow the names used in
